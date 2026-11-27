@@ -51,7 +51,7 @@ PHPSESSID=<cookie de sessão do Hygia>
    - `hadoop-aws-3.3.4.jar`
    - `aws-java-sdk-bundle-1.12.262.jar`
 
-```env
+```bash
 cd ~/api-hygia
 sudo chown -R $USER spark-apps/resources/jars
 cd spark-apps/resources/jars
