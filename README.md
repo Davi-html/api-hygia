@@ -51,6 +51,16 @@ PHPSESSID=<cookie de sessão do Hygia>
    - `hadoop-aws-3.3.4.jar`
    - `aws-java-sdk-bundle-1.12.262.jar`
 
+```env
+cd ~/api-hygia
+sudo chown -R $USER spark-apps/resources/jars
+cd spark-apps/resources/jars
+curl -fLO https://repo1.maven.org/maven2/org/apache/hadoop/hadoop-aws/3.3.4/hadoop-aws-3.3.4.jar
+curl -fLO https://repo1.maven.org/maven2/com/amazonaws/aws-java-sdk-bundle/1.12.262/aws-java-sdk-bundle-1.12.262.jar
+ls -lh
+cd ~/api-hygia
+```
+
 3. Suba o ambiente:
 
 ```bash
