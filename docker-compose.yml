@@ -327,8 +327,14 @@ services:
   # Subir com: docker compose --profile notebook up -d
   # ============================================================
   jupyter-spark:
-    profiles: ["notebook"]
-    image: jupyter/pyspark-notebook:latest
+    image: api-hygia-jupyter:latest
+    build:
+      context: ./spark-apps
+      dockerfile: Dockerfile.jupyter
+    user: root
+    command: >
+      /usr/bin/python3 -m jupyterlab --ip=0.0.0.0 --port=8888
+      --no-browser --allow-root --ServerApp.root_dir=/home/jovyan/work
     networks:
       - airflow-network
     ports:
@@ -338,8 +344,6 @@ services:
       - ./notebooks:/home/jovyan/work/notebooks
       - ./spark-apps/resources:/home/jovyan/work/data
       - ./spark-apps/resources/jars:/home/jovyan/work/jars
-    environment:
-      JUPYTER_ENABLE_LAB: "yes"
     depends_on:
       spark-master:
         condition: service_started
